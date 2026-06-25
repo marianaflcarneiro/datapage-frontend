@@ -20,9 +20,9 @@ import type {
 
 declare module 'vue-router' {
   interface TypesConfig {
-    ParamParsers:
-      | never
+    _ParamParsers: {}
     RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
+    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap
   }
 }
 
@@ -36,28 +36,13 @@ declare module 'vue-router/auto-routes' {
       '/',
       Record<never, never>,
       Record<never, never>,
-      | '//(index)'
-      | '//second'
-    >,
-    '//(index)': RouteRecordInfo<
-      '//(index)',
-      '/',
-      Record<never, never>,
-      Record<never, never>,
       | never
     >,
-    '//second': RouteRecordInfo<
-      '//second',
-      '/second',
+    '/dashboard': RouteRecordInfo<
+      '/dashboard',
+      '/dashboard',
       Record<never, never>,
       Record<never, never>,
-      | never
-    >,
-    '/[...path]': RouteRecordInfo<
-      '/[...path]',
-      '/:path(.*)',
-      { path: ParamValue<true> },
-      { path: ParamValue<false> },
       | never
     >,
   }
@@ -76,27 +61,17 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index.vue': {
       routes:
         | '/'
-        | '//(index)'
-        | '//second'
-      views:
-        | 'default'
-    }
-    'src/pages/index/(index).vue': {
-      routes:
-        | '//(index)'
       views:
         | never
-    }
-    'src/pages/index/second.vue': {
-      routes:
-        | '//second'
-      views:
+      pathParamNames:
         | never
     }
-    'src/pages/[...path].vue': {
+    'src/pages/dashboard.vue': {
       routes:
-        | '/[...path]'
+        | '/dashboard'
       views:
+        | never
+      pathParamNames:
         | never
     }
   }
